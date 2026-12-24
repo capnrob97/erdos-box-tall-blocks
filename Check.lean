@@ -1,4 +1,5 @@
 import TallBox.Proofs
+import TallBox.Six
 
 /-!
 # Final check (FROZEN — do not edit)
@@ -49,9 +50,46 @@ example (a b c : ℕ) (ha : 2 ≤ a) (hb : a.choose 2 < b)
 /-- 6. The smallest example with a 3 × 4 base. -/
 example : IsGreatest (Sizes3 3 4 18) 144 := TallBox.sizes3_3_4_18
 
+/-! ## Added in v1.1: seven small bases that the formula above does not cover -/
+
+/-- 7. Tall blocks on a 3 × 3 base. -/
+example (c : ℕ) (hc : 3 ≤ c) : IsGreatest (Sizes3 3 3 c) (6 * c + 4) :=
+  TallBox.Small.sizes3_3_3 c hc
+
+/-- 8. Tall blocks on a 4 × 4 base. -/
+example (c : ℕ) (hc : 8 ≤ c) : IsGreatest (Sizes3 4 4 c) (9 * c + 18) :=
+  TallBox.Small.sizes3_4_4 c hc
+
+/-- 9. Tall blocks on a 4 × 6 base. -/
+example (c : ℕ) (hc : 40 ≤ c) : IsGreatest (Sizes3 4 6 c) (12 * c + 45) :=
+  TallBox.Bases.sizes3_4_6 c hc
+
+/-- 10. Tall blocks on a 5 × 6 base. -/
+example (c : ℕ) (hc : 70 ≤ c) : IsGreatest (Sizes3 5 6 c) (14 * c + 75) :=
+  TallBox.Bases.sizes3_5_6 c hc
+
+/-- 11. Tall blocks on a 6 × 6 base. -/
+example (c : ℕ) (hc : 75 ≤ c) : IsGreatest (Sizes3 6 6 c) (16 * c + 150) :=
+  TallBox.Six.sizes3_6_6 c hc
+
+/-- 12. Tall blocks on a 6 × 7 base. -/
+example (c : ℕ) (hc : 69 ≤ c) : IsGreatest (Sizes3 6 7 c) (18 * c + 157) :=
+  TallBox.Bases.sizes3_6_7 c hc
+
+/-- 13. Tall blocks on a 7 × 7 base. -/
+example (c : ℕ) (hc : 21 ≤ c) : IsGreatest (Sizes3 7 7 c) (21 * c + 147) :=
+  TallBox.Bases.sizes3_7_7 c hc
+
 #print axioms TallBox.card_le_formula
 #print axioms TallBox.isGreatest_formula
 #print axioms TallBox.card_le_layers
 #print axioms TallBox.isGreatest_layers_iff
 #print axioms TallBox.isGreatest_sizes3
 #print axioms TallBox.sizes3_3_4_18
+#print axioms TallBox.Small.sizes3_3_3
+#print axioms TallBox.Small.sizes3_4_4
+#print axioms TallBox.Bases.sizes3_4_6
+#print axioms TallBox.Bases.sizes3_5_6
+#print axioms TallBox.Six.sizes3_6_6
+#print axioms TallBox.Bases.sizes3_6_7
+#print axioms TallBox.Bases.sizes3_7_7
